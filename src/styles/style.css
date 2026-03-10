@@ -975,9 +975,340 @@ select:focus, input[type="number"]:focus, input[type="text"]:focus {
 .chatbot-messages::-webkit-scrollbar-thumb { background: #2E8B57; border-radius: 3px; }
 .chatbot-messages::-webkit-scrollbar-thumb:hover { background: #3CB371; }
 
+/* ── Chatbot — minimize / maximize / fullscreen ───── */
+.chatbot-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chatbot-ctrl-btn {
+  background: none;
+  border: none;
+  color: white;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  transition: background .25s, transform .2s;
+}
+.chatbot-ctrl-btn:hover { background: rgba(255,255,255,.22); transform: scale(1.15); }
+
+/* minimized: only the header shows, no body */
+.chatbot-minimized {
+  height: auto !important;
+  min-height: unset !important;
+}
+.chatbot-minimized .chatbot-messages,
+.chatbot-minimized .suggested-questions,
+.chatbot-minimized .chatbot-input { display: none; }
+
+/* fullscreen: covers the whole viewport */
+.chatbot-fullscreen-active { position: fixed; inset: 0; z-index: 10001; }
+
+.chatbot-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  bottom: unset !important;
+  right: unset !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  z-index: 10001;
+}
+
+.chatbot-fullscreen .chatbot-messages { flex: 1; max-height: none; }
+.chatbot-fullscreen .chatbot-input input { font-size: 16px; }
+
+/* ── Section padding helper ───────────────────────── */
+.section-pad { padding: 0 40px 24px; }
+
+/* ── Three-column grid ────────────────────────────── */
+.three-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── Plant Info Card (Box A) ──────────────────────── */
+.plant-info-card {
+  border-radius: 18px;
+  border: 2px solid;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0,0,0,.10);
+}
+
+.plant-info-header {
+  padding: 18px 20px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.plant-emoji { font-size: 2.4em; flex-shrink: 0; }
+
+.plant-info-header h3 {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.plant-info-header em {
+  font-size: .85em;
+  color: rgba(255,255,255,.82);
+  font-style: italic;
+}
+
+.plant-info-body { padding: 18px; }
+
+.plant-meta-grid { display: grid; gap: 12px; }
+
+.plant-meta-item {
+  display: grid;
+  grid-template-columns: 20px auto;
+  grid-template-rows: auto auto;
+  gap: 2px 10px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,.7);
+  border-radius: 10px;
+}
+
+.plant-meta-item > i { grid-row: span 2; align-self: center; font-size: 1em; }
+
+.plant-meta-label {
+  font-size: .75em;
+  color: #888;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.plant-meta-val {
+  font-size: .9em;
+  color: #333;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.plant-funfact {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 4px solid;
+  border-radius: 8px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: .88em;
+  color: #444;
+  line-height: 1.5;
+}
+
+.plant-funfact i { margin-top: 2px; flex-shrink: 0; font-size: 1em; }
+
+/* ── Plant Stages Card (Box B) ────────────────────── */
+.plant-stages-card {
+  border-radius: 18px;
+  border: 2px solid;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 8px 28px rgba(0,0,0,.10);
+}
+
+.plant-stages-header {
+  padding: 18px 20px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plant-stages-header h3 { font-size: 1.15em; font-weight: 700; color: white; margin: 0; }
+.plant-stages-header i  { font-size: 1.1em; }
+
+.growth-timeline {
+  padding: 20px 20px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.growth-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+}
+
+.stage-dot {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  z-index: 2;
+  box-shadow: 0 3px 10px rgba(0,0,0,.15);
+}
+
+.stage-info {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0 20px;
+  gap: 3px;
+}
+
+.stage-info strong { font-size: .95em; }
+.stage-info span   { font-size: .82em; color: #777; }
+
+.stage-line {
+  position: absolute;
+  left: 18px; top: 38px;
+  width: 2px;
+  height: calc(100% - 10px);
+  opacity: .3;
+  z-index: 1;
+}
+
+.farmer-tips { padding: 16px 20px 20px; }
+
+.farmer-tips h4 {
+  font-size: 1em;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.tips-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.tips-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #f8fdf8;
+  border-radius: 8px;
+  border-left: 3px solid;
+  font-size: .88em;
+  color: #444;
+  line-height: 1.45;
+}
+
+.tips-list li i { margin-top: 2px; flex-shrink: 0; font-size: .9em; }
+
+/* ── Suitability Card (Box C) ─────────────────────── */
+.suitability-card {
+  border-radius: 18px;
+  border: 2px solid #E8F5E8;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0,0,0,.10);
+}
+
+.suitability-header {
+  background: linear-gradient(135deg,#1565C0,#1976D2);
+  padding: 18px 20px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.suitability-header h3 { font-size: 1.1em; font-weight: 700; color: white; margin: 0; }
+.suitability-header i  { font-size: 1.1em; }
+
+.suitability-sub {
+  padding: 12px 16px 6px;
+  font-size: .82em;
+  color: #777;
+  line-height: 1.4;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.suitability-list {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.suit-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8f9fa;
+  border: 1.5px solid transparent;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.suit-item:hover { transform: translateX(4px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+
+.suit-selected {
+  background: linear-gradient(135deg,#e8f5e9,#c8e6c9);
+  border-color: #4CAF50;
+  box-shadow: 0 4px 14px rgba(76,175,80,.2);
+}
+
+.suit-rank  { font-size: 1.1em; min-width: 28px; text-align: center; }
+.suit-emoji { font-size: 1.3em; }
+
+.suit-info  { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+
+.suit-name  { font-size: .9em; font-weight: 700; color: #333; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.suit-badge {
+  font-size: .72em;
+  background: #4CAF50;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.suit-perfect { background: #1565C0; }
+
+.suit-bar-wrap { display: flex; align-items: center; gap: 8px; }
+
+.suit-bar {
+  flex: 1;
+  height: 8px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.suit-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width .8s ease;
+}
+
+.suit-pct { font-size: .8em; font-weight: 700; min-width: 36px; text-align: right; }
+
+.suit-legend {
+  padding: 10px 16px 16px;
+  font-size: .78em;
+  color: #999;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  line-height: 1.4;
+}
+
+.suit-legend i { margin-top: 2px; flex-shrink: 0; color: #1976D2; }
+
 /* ── Responsive ──────────────────────────────────── */
 @media (max-width: 900px) {
   .results-content { grid-template-columns: 1fr; }
+  .three-col-grid  { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 768px) {
